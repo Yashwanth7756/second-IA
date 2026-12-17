@@ -32,7 +32,7 @@ pipeline {
                     passwordVariable: 'DOCKER_TOKEN'
                 )]) {
                     bat '''
-                        docker login -u %DOCKER_USER% --password-stdin <<< %DOCKER_TOKEN%
+                        echo %DOCKER_TOKEN% | docker login -u %DOCKER_USER% --password-stdin
                         docker tag circle-square-app:latest %DOCKER_USER%/circle-square-app:latest
                         docker push %DOCKER_USER%/circle-square-app:latest
                     '''
